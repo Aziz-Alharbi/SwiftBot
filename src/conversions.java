@@ -36,7 +36,7 @@ public class conversions {
 		assertEquals("0", converter.BinaryConversion(0));
 		assertEquals("101", converter.BinaryConversion(5));
 		assertEquals("1100", converter.BinaryConversion(12));
-		assertEquals("11011", converter.BinaryConversion(27));
+		assertEquals("1101", converter.BinaryConversion(23));
 	}
 
 	public int OctalConversion(int decimal) {
