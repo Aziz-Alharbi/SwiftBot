@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<project default="piremote" name="Build DMSBW-Aziz">
+<project default="package" name="Build DMSBW-Aziz">
 	<property name="mainclass" value="dance" />
 
 	<property name="raspberrypi" value="${ip_from_user}" />
-	<property name="user_password" value="${password_from_user}" />
+	<property environment="env" />
+    <property name="user_password" value="${env.SWIFTBOT_PASSWORD}" />
 
 	<!-- Setup build properties -->
 	<property name="raspberryfolder" value="~/Documents" />
@@ -19,7 +20,7 @@
 	<echo>${dir.buildfile}</echo>
 
 	<!-- Make the .jar -->
-	<target name="piremote">
+	<target name="package">
 		<jar destfile="${student_jar}" filesetmanifest="mergewithoutmain">
 			<manifest>
 				<attribute name="Main-Class" value="${mainclass}" />
@@ -33,11 +34,15 @@
 		<basename file="${student_jar}" property="jar.filename" />
 		<echo>"Found application ${jar.filename}"</echo>
 
-		<!-- Copy the .jar over to the Swift Bot -->
+		</target>
+
+    <target name="piremote" depends="package">
+        <fail unless="ip_from_user" message="Specify the target device." />
+        <fail unless="env.SWIFTBOT_PASSWORD" message="Set SWIFTBOT_PASSWORD in your environment." />
 		<echo>"Copying application to ${raspberrypi}:${raspberryfolder}/${jar.filename}"</echo>
-		<scp 
-			localfile="${jar.filename}" 
-			todir="${username}:${password}@${raspberrypi}:${raspberryfolder}" trust="true" />
+		<scp
+			localfile="${jar.filename}"
+			todir="${username}:${password}@${raspberrypi}:${raspberryfolder}" trust="false" />
 
 	</target>
 

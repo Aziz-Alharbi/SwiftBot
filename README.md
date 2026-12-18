@@ -10,8 +10,14 @@ To test conversion logic without hardware, set JUNIT_CP to the classpath for JUn
 
 ```sh
 mkdir -p out
-javac -cp "$JUNIT_CP" -d out src/conversions.java test/ConversionsTest.java
-java -cp "out:$JUNIT_CP" org.junit.runner.JUnitCore ConversionsTest
+javac -cp "$JUNIT_CP" -d out src/conversions.java src/calculations.java src/RoutineSafety.java test/*.java
+java -cp "out:$JUNIT_CP" org.junit.runner.JUnitCore ConversionsTest RoutineSafetyTest
 ```
 
-Compile the robot application with `javac -cp "lib/*" -d bin src/*.java` before using the Ant deployment target. Review device credentials and host identity before transfer.
+The tests cover byte conversions, speed and light bounds, invalid distance readings and a simulated obstacle. They do not exercise motors or cameras.
+
+## Hardware checklist
+
+Use JDK 17 and the SwiftBot API supplied for your device. Compile with `javac -cp "lib/*" -d bin src/*.java`. The default Ant target packages locally. For an authorized device only, verify the SSH host key in your known hosts file, set `SWIFTBOT_PASSWORD` in your environment and use `ant -Dip_from_user=DEVICE_ADDRESS piremote`. Do not put passwords on the command line.
+
+Use a clear test area. The obstacle check limits repeated turns before a forward step. It does not protect against every collision. Check the stop controls, sensor, motor directions and camera on the physical robot. Photos and a summary are saved under a unique run folder in `~/Documents/SwiftBot`. Avoid capturing people or private material.
