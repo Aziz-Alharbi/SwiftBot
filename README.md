@@ -14,6 +14,8 @@ javac -cp "$JUNIT_CP" -d out src/conversions.java src/calculations.java src/Rout
 java -cp "out:$JUNIT_CP" org.junit.runner.JUnitCore ConversionsTest RoutineSafetyTest
 ```
 
+An earlier version was tested on a physical SwiftBot. The current changes have been tested in software only.
+
 The tests cover byte conversions, speed and light bounds, invalid distance readings and a simulated obstacle. They do not exercise motors or cameras.
 
 ## Hardware checklist
