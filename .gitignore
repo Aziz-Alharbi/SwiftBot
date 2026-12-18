@@ -1,0 +1,8 @@
+.DS_Store
+target/
+.env
+node_modules/
+application-dev.yml
+out/
+bin/
+dance.jar

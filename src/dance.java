@@ -14,7 +14,6 @@ import swiftbot.ImageSize;
 
 import swiftbot.SwiftBotAPI;
 import swiftbot.Underlight;
-import java.util.Scanner;
 
 public class dance {
 
@@ -76,7 +75,6 @@ public class dance {
 	}
 
 	public static void ScanQr() {
-		Scanner scanner = new Scanner(System.in);
 
 		conversions m1 = new conversions();
 		calculations m2 = new calculations();
@@ -105,7 +103,11 @@ public class dance {
 
 				int decimal = m1.DecimalConversion(qr);
 				
-				if (!(decimal>0)) {
+				if (decimal == 0) {
+                    System.out.println("Scan a hexadecimal value from 01 to FF.");
+                    handleButtonOptions();
+                    canPressAB = true;
+                    canPressYX = false;
 					return;
 				}
 					
@@ -114,8 +116,6 @@ public class dance {
 				String hex = qr;
 				int[] rbgValues = m2.lightsAssignments(qr);
 				int octalValue = m2.CalculateSpeed(oct, decimal);
-				m1.BinaryConversion(decimal);
-				m1.OctalConversion(decimal);
 				DanceRoutine(binary, octalValue, decimal, rbgValues, hex, oct);
 
 				try {
@@ -135,8 +135,7 @@ public class dance {
 		} catch (IllegalArgumentException e) {
 			e.printStackTrace();
 		} catch (InterruptedException e) {
-		} finally {
-			scanner.close();
+		    Thread.currentThread().interrupt();
 		}
 	}
 	
@@ -223,7 +222,7 @@ public class dance {
 		}
 	}
 
-	public static void displayScreen(ArrayList hexarray) throws IOException {
+	public static void displayScreen(ArrayList<String> hexarray) throws IOException {
 
 		System.out.println("-------------------------------------------------------------------------------------------");
 		System.out.println("                      Would you like to enter another hexadecimal number?");
